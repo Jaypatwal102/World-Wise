@@ -1,10 +1,11 @@
-import Pagenav from "../components/Pagenav";
+import PageNav from "../components/PageNav";
 import styles from "./Product.module.css";
 
 export default function Product() {
   return (
     <main className={styles.product}>
-      <Pagenav/>
+      <PageNav />
+
       <section>
         <img
           src="img-1.jpg"

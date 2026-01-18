@@ -1,9 +1,9 @@
-import { useParams } from "react-router-dom";
-import styles from "./City.module.css";
-import { useCities } from "../contexts/CitiesContext";
 import { useEffect } from "react";
-import Spinner from "./Spinner";
+import { useParams } from "react-router-dom";
+import { useCities } from "../contexts/CitiesContext";
 import BackButton from "./BackButton";
+import styles from "./City.module.css";
+import Spinner from "./Spinner";
 
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
@@ -21,22 +21,17 @@ function City() {
     function () {
       getCity(id);
     },
-    [id]
+    [id, getCity]
   );
-  // TEMP DATA
-  // const currentCity = {
-  //   cityName: "Lisbon",
-  //   emoji: "🇵🇹",
-  //   date: "2027-10-31T15:59:59.138Z",
-  //   notes: "My favorite city so far!",
-  // };
 
   const { cityName, emoji, date, notes } = currentCity;
+
   if (isLoading) return <Spinner />;
+
   return (
     <div className={styles.city}>
       <div className={styles.row}>
-        <h6>City Name</h6>
+        <h6>City name</h6>
         <h3>
           <span>{emoji}</span> {cityName}
         </h3>
